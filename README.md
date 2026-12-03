@@ -1,6 +1,6 @@
 # SigmaOS-software-center
 
-Software center for SigmaOS inspired by Linux Mint
+Software center for SigmaOS SigmaOS-native component
 
 - **Category:** Package Management
 - **Engine:** software_center
