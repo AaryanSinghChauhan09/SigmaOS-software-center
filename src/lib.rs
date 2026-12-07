@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-software-center: mint software center component model.
+//! SigmaOS-software-center: software center component model.
 //!
 //! Real implementation: centers, events, validation, deterministic storage.
 //! Replaces the placeholder stub.
@@ -24,7 +24,7 @@ pub struct Event {
 }
 
 #[derive(Debug)]
-pub enum MintSoftwareCenterError {
+pub enum SoftwareCenterError {
     EmptyCenterName,
     DuplicateCenter(String),
     EmptyEventSubject,
@@ -32,7 +32,7 @@ pub enum MintSoftwareCenterError {
     CorruptLine(usize),
 }
 
-impl fmt::Display for MintSoftwareCenterError {
+impl fmt::Display for SoftwareCenterError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::EmptyCenterName => write!(f, "center name must not be empty"),
@@ -44,15 +44,15 @@ impl fmt::Display for MintSoftwareCenterError {
     }
 }
 
-impl std::error::Error for MintSoftwareCenterError {}
+impl std::error::Error for SoftwareCenterError {}
 
-pub struct MintSoftwareCenter {
+pub struct SoftwareCenter {
     pub name: String,
     centers: BTreeMap<String, Center>,
     events: BTreeMap<String, Event>,
 }
 
-impl MintSoftwareCenter {
+impl SoftwareCenter {
     pub fn new(name: impl Into<String>) -> Self {
         Self {
             name: name.into(),
@@ -61,13 +61,13 @@ impl MintSoftwareCenter {
         }
     }
 
-    pub fn add_center(&mut self, item: Center) -> Result<(), MintSoftwareCenterError> {
+    pub fn add_center(&mut self, item: Center) -> Result<(), SoftwareCenterError> {
         if item.name.trim().is_empty() {
-            return Err(MintSoftwareCenterError::EmptyCenterName);
+            return Err(SoftwareCenterError::EmptyCenterName);
         }
         let id = item.id.clone();
         if self.centers.contains_key(&id) {
-            return Err(MintSoftwareCenterError::DuplicateCenter(id.clone()));
+            return Err(SoftwareCenterError::DuplicateCenter(id.clone()));
         }
         self.centers.insert(id, item);
         Ok(())
@@ -81,9 +81,9 @@ impl MintSoftwareCenter {
         self.centers.get(id)
     }
 
-    pub fn add_event(&mut self, event: Event) -> Result<(), MintSoftwareCenterError> {
+    pub fn add_event(&mut self, event: Event) -> Result<(), SoftwareCenterError> {
         if event.subject.trim().is_empty() {
-            return Err(MintSoftwareCenterError::EmptyEventSubject);
+            return Err(SoftwareCenterError::EmptyEventSubject);
         }
         self.events.insert(event.id.clone(), event);
         Ok(())
@@ -137,15 +137,15 @@ impl MintSoftwareCenter {
 
     /// Load items and events previously written by `save_to`.
     /// Missing files yield an empty store; malformed lines are rejected.
-    pub fn load_from(path: &std::path::Path) -> Result<Self, MintSoftwareCenterError> {
+    pub fn load_from(path: &std::path::Path) -> Result<Self, SoftwareCenterError> {
         let mut store = Self::new("default");
         let text = match std::fs::read_to_string(path) {
             Ok(t) => t,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(store),
-            Err(e) => return Err(MintSoftwareCenterError::Io(e)),
+            Err(e) => return Err(SoftwareCenterError::Io(e)),
         };
         for (lineno, line) in text.lines().enumerate() {
-            let bad = || MintSoftwareCenterError::CorruptLine(lineno + 1);
+            let bad = || SoftwareCenterError::CorruptLine(lineno + 1);
             let fields: Vec<&str> = line.split('\t').collect();
             match fields.as_slice() {
                 ["M", id, name, kind, detail] => {
@@ -191,15 +191,15 @@ mod tests {
 
     #[test]
     fn test_create() {
-        let m = MintSoftwareCenter::new("MintSoftwareCenter");
-        assert_eq!(m.name, "MintSoftwareCenter");
+        let m = SoftwareCenter::new("SoftwareCenter");
+        assert_eq!(m.name, "SoftwareCenter");
         assert_eq!(m.center_count(), 0);
         assert_eq!(m.event_count(), 0);
     }
 
     #[test]
     fn test_add_center() {
-        let mut m = MintSoftwareCenter::new("MintSoftwareCenter");
+        let mut m = SoftwareCenter::new("SoftwareCenter");
         m.add_center(sample_center("a1", "Alpha")).unwrap();
         assert_eq!(m.center_count(), 1);
         assert!(m.get_center("a1").is_some());
@@ -207,20 +207,20 @@ mod tests {
 
     #[test]
     fn test_empty_name_rejected() {
-        let mut m = MintSoftwareCenter::new("MintSoftwareCenter");
+        let mut m = SoftwareCenter::new("SoftwareCenter");
         assert!(m.add_center(sample_center("x", "   ")).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected() {
-        let mut m = MintSoftwareCenter::new("MintSoftwareCenter");
+        let mut m = SoftwareCenter::new("SoftwareCenter");
         m.add_center(sample_center("x", "One")).unwrap();
         assert!(m.add_center(sample_center("x", "Two")).is_err());
     }
 
     #[test]
     fn test_event_validation() {
-        let mut m = MintSoftwareCenter::new("MintSoftwareCenter");
+        let mut m = SoftwareCenter::new("SoftwareCenter");
         let bad = Event {
             id: "e1".into(),
             subject: "".into(),
