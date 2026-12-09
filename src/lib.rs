@@ -1,5 +1,12 @@
-//! software-center — backend-dispatch library.
+//! software-center — PackageKit/AppStream-style catalog plus
+//! backend dispatch.
+//!
+//! `catalog` parses .desktop entries and AppStream metainfo XML,
+//! merges them into a searchable/browsable catalog.
 #![forbid(unsafe_code)]
+
+pub mod catalog;
+
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::{Command, ExitStatus};
