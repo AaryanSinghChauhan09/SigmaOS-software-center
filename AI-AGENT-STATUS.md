@@ -8,16 +8,16 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-software-center
 - **Description:** Application catalog with validated listings, exact ID lookup, title search, and Flatpak filtering; does not install applications
-- **Implementation:** Rust crate — 2 source file(s), ~94 LOC
+- **Implementation:** Rust crate — 3 source file(s), ~671 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
+- **Last commit:** software-center: PackageKit/AppStream catalog (.desktop + metainfo merge, search, categories) (2026-12-09)
 - **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-software-center.git
-- **Unpushed commits:** 1
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** app-catalog, application-title-search, flatpak-listing-filter
