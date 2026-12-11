@@ -1,0 +1,4 @@
+[component]
+name="SigmaOS-software-center"
+tier=1
+language="rust"
