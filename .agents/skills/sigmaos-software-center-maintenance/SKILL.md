@@ -1,6 +1,6 @@
 ---
 name: sigmaos-software-center-maintenance
-description: Maintain SigmaOS-software-center (system): Application catalog with validated listings, exact ID lookup, title search, and Flatpak filtering; does not install applications
+description: "Maintain SigmaOS-software-center (system): Application catalog with validated listings, exact ID lookup, title search, and Flatpak filtering; does not install applications"
 ---
 
 # SigmaOS-software-center Maintenance & Parity Skill
