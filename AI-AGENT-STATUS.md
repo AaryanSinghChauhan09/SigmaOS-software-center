@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-software-center
 - **Description:** Application catalog with validated listings, exact ID lookup, title search, and Flatpak filtering; does not install applications
-- **Implementation:** Rust crate — 3 source file(s), ~671 LOC
+- **Implementation:** Rust — 4 source file(s), ~681 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs: sync generated status/readme from fleet state (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
