@@ -4,7 +4,7 @@ Application catalog with validated listings, exact ID lookup, title search, and 
 
 ## Overview
 
-`SigmaOS-software-center` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-software-center` — Application catalog with validated listings, exact ID lookup, title search, and Flatpak filtering; does not install applications. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
