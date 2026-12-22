@@ -3,7 +3,7 @@ name = "SigmaOS-software-center"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS software-center component - backend dispatch"
+description = "Application catalog with validated listings, exact ID lookup, title search, and Flatpak filtering; does not install applications"
 
 [lib]
 name = "sigmaos_software_center"
