@@ -4,7 +4,7 @@ Application catalog with validated listings, exact ID lookup, title search, and 
 
 ## Component contract
 
-- **Provides:** app-catalog, application-title-search, flatpak-listing-filter
+- **Provides:** `app-catalog`, `application-title-search`, `flatpak-listing-filter`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
